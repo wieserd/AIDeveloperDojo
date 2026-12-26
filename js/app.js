@@ -392,9 +392,20 @@ function applySpaceChange(spaceId, updateEditor = true) {
     if (badgeEl) badgeEl.textContent = "🧭";
     if (titleEl) titleEl.textContent = "AI Developer Dojo";
     if (subEl) subEl.textContent = "Career Paths • Plan • Build • Advance";
-    state.lessons = getLangLessons();
-    applyLevelChange(state.activeLevel, updateEditor);
+    document.querySelectorAll('.tab-btn[data-tab="practice"], .tab-btn[data-tab="quiz"]').forEach((el) => {
+      el.style.display = "none";
+    });
+    const activeTab = document.querySelector(".tab-btn.active");
+    if (activeTab && (activeTab.dataset.tab === "practice" || activeTab.dataset.tab === "quiz")) {
+      const lessonsBtn = document.querySelector('.tab-btn[data-tab="lessons"]');
+      if (lessonsBtn) lessonsBtn.click();
+    }
+    state.lessons = [];
+    applyLevelChange(state.activeLevel, false);
   } else {
+    document.querySelectorAll('.tab-btn[data-tab="practice"], .tab-btn[data-tab="quiz"]').forEach((el) => {
+      el.style.display = "";
+    });
     applyLanguageChange(state.activeLanguage, updateEditor);
   }
 }

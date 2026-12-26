@@ -39,12 +39,8 @@ window.AI_CAREER_MANUAL = [
         body: "Strong programming in Python, TypeScript, Java, C#, or another production language. HTTP/REST, databases, auth, queues, and cloud deployment. Prompting, context design, structured output, tool-calling patterns. Basic ML concepts, AI evaluation, observability, security, and product thinking."
       },
       {
-        heading: "Progression",
-        body: "Software Engineer -> AI Application Engineer -> Senior AI Engineer / AI Product Engineer -> Staff AI Engineer / AI Tech Lead."
-      },
-      {
-        heading: "Portfolio Project",
-        body: "Deployed AI workflow app with auth, structured outputs, citations, evaluation, and cost/latency monitoring."
+        heading: "Progression & Portfolio Project",
+        body: "Software Engineer -> AI Application Engineer -> Senior AI Engineer / AI Product Engineer -> Staff AI Engineer / AI Tech Lead. Portfolio project: deployed AI workflow app with auth, structured outputs, citations, evaluation, and cost/latency monitoring."
       }
     ]
   },
@@ -57,12 +53,8 @@ window.AI_CAREER_MANUAL = [
     overview: "Deliver AI features end-to-end with strong product ownership, UX judgment, and measurable outcomes.",
     sections: [
       {
-        heading: "Primary Responsibility",
-        body: "Own shipped user experiences, experiments, and product metrics across the full stack."
-      },
-      {
-        heading: "Core Technical Emphasis",
-        body: "Full-stack development, UX/product judgment, AI integration, and analytics."
+        heading: "Primary Responsibility & Core Emphasis",
+        body: "Own shipped user experiences, experiments, and product metrics across the full stack. Emphasizes full-stack development, UX/product judgment, AI integration, and analytics."
       },
       {
         heading: "Best Fit When",
@@ -95,24 +87,16 @@ window.AI_CAREER_MANUAL = [
     level: "intermediate",
     category: "Generative AI & Data",
     title: "LLM / GenAI Engineer",
-    readTime: "6 min",
+    readTime: "5 min",
     overview: "Design and improve systems whose central capability is a large language, multimodal, or generative model.",
     sections: [
       {
-        heading: "Typical Work",
-        body: "Build RAG, semantic search, and knowledge-grounded systems. Design agentic or tool-using workflows with bounded permissions. Compare models on quality, latency, throughput, and cost. Develop evaluation datasets, graders, regression tests, and failure taxonomies. Apply fine-tuning, adapters, distillation, or prompt/context optimization when justified."
+        heading: "Typical Work & Core Skills",
+        body: "Build RAG, semantic search, and knowledge-grounded systems. Design agentic or tool-using workflows with bounded permissions. Compare models on quality, latency, throughput, and cost. Develop evaluation datasets, graders, regression tests, and failure taxonomies. Strong Python/backend skills, transformer fundamentals, retrieval, reranking, and observability."
       },
       {
-        heading: "Core Skills",
-        body: "Python and backend engineering; APIs, async workloads, distributed services. Transformer and LLM fundamentals, tokenization, embeddings, attention, inference. Retrieval, reranking, vector search, hybrid search. Evaluation design, statistics, observability, error analysis, GPU/inference constraints, privacy, and AI security basics."
-      },
-      {
-        heading: "Progression",
-        body: "Software Engineer / ML Engineer -> GenAI Engineer -> Senior LLM Engineer -> Staff / Principal GenAI Engineer or AI Architect."
-      },
-      {
-        heading: "Portfolio Project",
-        body: "RAG or tool-using system benchmarked against a curated test set, with documented failure analysis."
+        heading: "Progression & Portfolio Project",
+        body: "Software Engineer / ML Engineer -> GenAI Engineer -> Senior LLM Engineer -> Staff / Principal GenAI Engineer or AI Architect. Portfolio project: RAG or tool-using system benchmarked against a curated test set, with documented failure analysis."
       }
     ]
   },
@@ -125,20 +109,12 @@ window.AI_CAREER_MANUAL = [
     overview: "Build high-quality data systems that support model training, retrieval, analytics, and inference.",
     sections: [
       {
-        heading: "Typical Work",
-        body: "Batch/stream pipelines, data contracts, data quality tests, feature/embedding datasets, lineage, access controls, and data lifecycle management."
+        heading: "Typical Work & Core Skills",
+        body: "Batch/stream pipelines, data contracts, data quality tests, feature/embedding datasets, lineage, access controls, and data lifecycle management. Core skills: SQL, Python, distributed processing, orchestration, storage systems, data modeling, testing, and governance."
       },
       {
-        heading: "Core Skills",
-        body: "SQL, Python, distributed processing, orchestration, storage systems, data modeling, testing, and governance."
-      },
-      {
-        heading: "Progression",
-        body: "Software Engineer / Analytics Engineer -> Data Engineer -> Senior Data Engineer -> Staff Data Engineer / Data Platform Architect."
-      },
-      {
-        heading: "Portfolio Project",
-        body: "Versioned dataset pipeline with data contracts, quality checks, lineage, and training-ready outputs."
+        heading: "Progression & Portfolio Project",
+        body: "Software Engineer / Analytics Engineer -> Data Engineer -> Senior Data Engineer -> Staff Data Engineer / Data Platform Architect. Portfolio project: versioned dataset pipeline with data contracts, quality checks, lineage, and training-ready outputs."
       }
     ]
   },
@@ -149,24 +125,16 @@ window.AI_CAREER_MANUAL = [
     level: "advanced",
     category: "Core ML & Modalities",
     title: "ML Engineer",
-    readTime: "6 min",
+    readTime: "5 min",
     overview: "Build production systems that use learned models to make predictions, rank items, classify data, detect patterns, or support decisions.",
     sections: [
       {
-        heading: "Typical Work",
-        body: "Prepare datasets, labels, features, and train/val/test splits. Train, tune, and compare models; establish baselines and avoid leakage. Implement feature and training pipelines. Deploy models for batch or online inference. Monitor model quality, drift, data quality, and business impact."
+        heading: "Typical Work & Core Skills",
+        body: "Prepare datasets, labels, features, and train/val/test splits. Train, tune, and compare models; establish baselines and avoid leakage. Deploy models for batch or online inference and monitor drift. Core skills: Python, SQL, statistics, linear algebra, Scikit-learn/PyTorch, feature engineering, and serving."
       },
       {
-        heading: "Core Skills",
-        body: "Python, SQL, software engineering, testing, version control. Probability, statistics, linear algebra, optimization, ML evaluation. Scikit-learn and at least one deep-learning framework such as PyTorch. Feature engineering, experiment tracking, data pipelines, model serving, calibration, robustness, fairness, and monitoring."
-      },
-      {
-        heading: "Progression",
-        body: "Software Engineer / Data Scientist -> ML Engineer -> Senior ML Engineer -> Staff / Principal ML Engineer or ML Tech Lead."
-      },
-      {
-        heading: "Portfolio Project",
-        body: "End-to-end ML service with reproducible training, model registry, online inference, and drift checks."
+        heading: "Progression & Portfolio Project",
+        body: "Software Engineer / Data Scientist -> ML Engineer -> Senior ML Engineer -> Staff / Principal ML Engineer or ML Tech Lead. Portfolio project: end-to-end ML service with reproducible training, model registry, online inference, and drift checks."
       }
     ]
   },
@@ -179,20 +147,12 @@ window.AI_CAREER_MANUAL = [
     overview: "Make the ML lifecycle reproducible, deployable, observable, scalable, and governable.",
     sections: [
       {
-        heading: "Typical Work",
-        body: "Build automated training, testing, release, and deployment pipelines. Manage experiment tracking, artifact storage, model registries, and lineage. Standardize environments and reproducible workflows. Operate batch and online inference infrastructure. Monitor service health, data quality, model performance, and drift. Implement access control, approvals, rollback, and auditability."
+        heading: "Typical Work & Core Skills",
+        body: "Build automated training, testing, release, and deployment pipelines. Manage experiment tracking, artifact storage, model registries, and lineage. Core skills: Linux, Python, Git, containers, CI/CD, cloud/Kubernetes, IaC, observability, and governance."
       },
       {
-        heading: "Core Skills",
-        body: "Linux, Python, shell scripting, Git, containers, CI/CD. Cloud infrastructure, Kubernetes, IaC. Workflow orchestration, data systems, artifact and model management. Observability, reliability engineering, incident response, security, training/serving skew, drift, and reproducibility."
-      },
-      {
-        heading: "Progression",
-        body: "DevOps / Platform Engineer / ML Engineer -> MLOps Engineer -> Senior MLOps / ML Platform Engineer -> Staff Platform Engineer / ML Platform Architect."
-      },
-      {
-        heading: "Portfolio Project",
-        body: "Automated training-to-deployment pipeline with model approval, rollback, monitoring, and reproducibility."
+        heading: "Progression & Portfolio Project",
+        body: "DevOps / Platform Engineer / ML Engineer -> MLOps Engineer -> Senior MLOps / ML Platform Engineer -> Staff Platform Engineer / ML Platform Architect. Portfolio project: automated training-to-deployment pipeline with approval, rollback, monitoring, and reproducibility."
       }
     ]
   },
@@ -205,12 +165,8 @@ window.AI_CAREER_MANUAL = [
     overview: "Build systems that interpret images and video for detection, segmentation, OCR, tracking, and visual inspection.",
     sections: [
       {
-        heading: "Primary Responsibility",
-        body: "Develop and deploy visual perception pipelines across real-world image and video streams."
-      },
-      {
-        heading: "Core Technical Emphasis",
-        body: "Image processing, deep learning, CV datasets, evaluation, and edge or cloud deployment."
+        heading: "Primary Responsibility & Core Emphasis",
+        body: "Develop and deploy visual perception pipelines across real-world image and video streams. Core emphasis: image processing, deep learning, CV datasets, evaluation, and edge or cloud deployment."
       }
     ]
   },
@@ -223,12 +179,8 @@ window.AI_CAREER_MANUAL = [
     overview: "Build language, speech, and conversational systems including search, classification, ASR, and TTS.",
     sections: [
       {
-        heading: "Primary Responsibility",
-        body: "Deliver language pipelines, speech recognition/synthesis, and conversational systems."
-      },
-      {
-        heading: "Core Technical Emphasis",
-        body: "NLP, linguistics, deep learning, signal processing, and evaluation."
+        heading: "Primary Responsibility & Core Emphasis",
+        body: "Deliver language pipelines, speech recognition/synthesis, and conversational systems. Core emphasis: NLP, linguistics, deep learning, signal processing, and evaluation."
       }
     ]
   },
@@ -243,20 +195,12 @@ window.AI_CAREER_MANUAL = [
     overview: "Provide shared, secure, reliable infrastructure that makes AI development and inference easier for product and ML teams.",
     sections: [
       {
-        heading: "Typical Work",
-        body: "Build model gateways, deployment abstractions, API standards, and developer SDKs. Operate inference services, GPU pools, caches, routing, and quotas. Provide reusable evaluation, prompt/version management, tracing, and observability. Manage multi-tenant access, data boundaries, and platform reliability."
+        heading: "Typical Work & Core Skills",
+        body: "Build model gateways, deployment abstractions, API standards, and developer SDKs. Operate inference services, GPU pools, caches, routing, and quotas. Core skills: distributed systems, cloud/platform engineering, API design, containers, observability, and security."
       },
       {
-        heading: "Core Skills",
-        body: "Distributed systems, cloud/platform engineering, API design, containers, observability, model-serving concepts, and security."
-      },
-      {
-        heading: "Progression",
-        body: "Backend / Platform Engineer -> AI Platform Engineer -> Senior / Staff AI Platform Engineer -> AI Infrastructure Architect."
-      },
-      {
-        heading: "Portfolio Project",
-        body: "Model gateway with routing, quotas, tracing, load tests, and deployment automation."
+        heading: "Progression & Portfolio Project",
+        body: "Backend / Platform Engineer -> AI Platform Engineer -> Senior / Staff AI Platform Engineer -> AI Infrastructure Architect. Portfolio project: model gateway with routing, quotas, tracing, load tests, and deployment automation."
       }
     ]
   },
@@ -269,20 +213,12 @@ window.AI_CAREER_MANUAL = [
     overview: "Establish whether an AI system is correct, useful, robust, safe, and fit for its intended context.",
     sections: [
       {
-        heading: "Typical Work",
-        body: "Build golden datasets, benchmark suites, and automated regression tests. Measure groundedness, task success, factuality, latency, cost, and refusal behavior. Test edge cases, prompt injection, misuse, and distribution shifts. Compare automated graders with human evaluation and create release gates."
+        heading: "Typical Work & Core Skills",
+        body: "Build golden datasets, benchmark suites, and automated regression tests. Measure groundedness, task success, factuality, latency, cost, and refusal behavior. Core skills: test engineering, Python, statistics, experiment design, LLM evaluation, and security testing."
       },
       {
-        heading: "Core Skills",
-        body: "Test engineering, Python, statistics, experiment design, domain-specific quality criteria, LLM evaluation, and security testing."
-      },
-      {
-        heading: "Progression",
-        body: "QA / Software Engineer / ML Engineer -> AI Evaluation Engineer -> AI Quality Lead / Evaluation Scientist."
-      },
-      {
-        heading: "Portfolio Project",
-        body: "Evaluation harness with test cases, metrics, grader validation, regression reports, and release gates."
+        heading: "Progression & Portfolio Project",
+        body: "QA / Software Engineer / ML Engineer -> AI Evaluation Engineer -> AI Quality Lead / Evaluation Scientist. Portfolio project: evaluation harness with test cases, metrics, grader validation, regression reports, and release gates."
       }
     ]
   },
@@ -295,12 +231,8 @@ window.AI_CAREER_MANUAL = [
     overview: "Secure AI applications, models, data, and tool integrations against adversarial misuse and data leakage.",
     sections: [
       {
-        heading: "Typical Output",
-        body: "Threat models, security controls, security tests, and hardened AI systems."
-      },
-      {
-        heading: "Core Technical Emphasis",
-        body: "AppSec, identity, data security, adversarial ML, and threat modeling (including OWASP Top 10 for LLM Applications)."
+        heading: "Typical Output & Core Emphasis",
+        body: "Threat models, security controls, security tests, and hardened AI systems. Core emphasis: AppSec, identity, data security, adversarial ML, and threat modeling (including OWASP Top 10 for LLM Applications)."
       }
     ]
   },
@@ -315,20 +247,12 @@ window.AI_CAREER_MANUAL = [
     overview: "Investigate methods that improve model capability, efficiency, or reliability, and turn validated ideas into implementations.",
     sections: [
       {
-        heading: "Typical Work",
-        body: "Formulate hypotheses and design controlled experiments. Reproduce papers, develop prototypes, and compare methods. Work on model architectures, training, fine-tuning, optimization, or evaluation. Analyze results statistically and document limitations."
+        heading: "Typical Work & Core Skills",
+        body: "Formulate hypotheses, design controlled experiments, reproduce papers, and analyze results statistically. Core skills: advanced Python, PyTorch, mathematics, statistics, experimental design, paper reading, and strong coding."
       },
       {
-        heading: "Core Skills",
-        body: "Advanced Python, PyTorch, mathematics, statistics, experimental design, paper reading, and strong coding. Some roles require a master's or PhD; requirements vary substantially."
-      },
-      {
-        heading: "Progression",
-        body: "ML Engineer / Research Engineer -> Senior Research Engineer / Applied Scientist -> Staff / Principal Scientist or Research Lead."
-      },
-      {
-        heading: "Portfolio Project",
-        body: "Reproduce a published result, compare variants, and provide code plus a rigorous experiment report."
+        heading: "Progression & Portfolio Project",
+        body: "ML Engineer / Research Engineer -> Senior Research Engineer / Applied Scientist -> Staff / Principal Scientist or Research Lead. Portfolio project: reproduce a published result, compare variants, and provide code plus a rigorous experiment report."
       }
     ]
   },
@@ -341,12 +265,8 @@ window.AI_CAREER_MANUAL = [
     overview: "Optimize model serving, compute, and inference performance for high throughput and lower cost/latency.",
     sections: [
       {
-        heading: "Typical Output",
-        body: "High-throughput serving, GPU kernels or runtime optimizations, and cost/latency improvements."
-      },
-      {
-        heading: "Core Technical Emphasis",
-        body: "Systems programming, GPU architecture, compilers, and distributed serving."
+        heading: "Typical Output & Core Emphasis",
+        body: "High-throughput serving, GPU kernels or runtime optimizations, and cost/latency improvements. Core emphasis: systems programming, GPU architecture, compilers, and distributed serving."
       }
     ]
   },
@@ -359,12 +279,8 @@ window.AI_CAREER_MANUAL = [
     overview: "Integrate perception, planning, and learning into physical autonomous systems.",
     sections: [
       {
-        heading: "Typical Output",
-        body: "Robot perception/control, autonomy stacks, simulation, and real-world deployment."
-      },
-      {
-        heading: "Core Technical Emphasis",
-        body: "Robotics, control theory, computer vision, ML, and real-time systems."
+        heading: "Typical Output & Core Emphasis",
+        body: "Robot perception/control, autonomy stacks, simulation, and real-world deployment. Core emphasis: robotics, control theory, computer vision, ML, and real-time systems."
       }
     ]
   }
