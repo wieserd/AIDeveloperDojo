@@ -4,7 +4,7 @@ All content lives as plain JavaScript globals in `data/` so the app works over `
 
 ## Adding a Chapter (`data/manual.js`)
 
-Add an object to `window.JAVA_DOJO_MANUAL`:
+Add an object to `window.AI_DOJO_MANUAL`:
 
 ```js
 {
@@ -23,8 +23,8 @@ Add an object to `window.JAVA_DOJO_MANUAL`:
 
 ## Adding a Practice Task (`data/lessons.js`)
 
-Add an object to `window.JAVA_DOJO_LESSONS` with `id`, `level`, `category`, `title`, `difficulty`, `fileName`, `summary`, `prompt`, `starterCode`, `solution`, `hints`, and `checks` (each check has `label`, `pattern`, `flags`, `message`).
+Add an object to `window.AI_DOJO_LESSONS` with `id`, `level`, `category`, `title`, `difficulty`, `fileName`, `summary`, `prompt`, `starterCode`, `solution`, `hints`, and `checks` (each check has `label`, `pattern`, `flags`, `message`).
 
 ## Adding a Quiz Question (`data/quiz.js`)
 
-Add an object to `window.JAVA_DOJO_QUIZ` with `id`, `level`, `question`, `options`, `answer` (0-based index), and `explanation`.
+Add an object to `window.AI_DOJO_QUIZ` with `id`, `level`, `question`, `options`, `answer` (0-based index), and `explanation`.

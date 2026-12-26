@@ -1,206 +1,156 @@
 window.JAVA_DOJO_QUIZ = [
-  // BEGINNER
   {
-    id: "q-app-vs-ml",
-    level: "beginner",
-    question: "How does AI Application Engineering primarily differ from ML Engineering?",
+    id: "q-sqli",
+    level: "advanced",
+    topic: "Database & Security",
+    question: "How do you prevent SQL injection when executing dynamic queries with JDBC?",
     options: [
-      "It focuses on integrating AI capabilities into software products rather than training models.",
-      "It requires writing custom GPU kernels for every feature.",
-      "It does not involve evaluation or observability.",
-      "It only applies to robotics and physical hardware."
-    ],
-    answer: 0,
-    explanation: "AI Application Engineering centers on product software and model integration rather than training foundation models."
-  },
-  {
-    id: "q-stage1-milestone",
-    level: "beginner",
-    question: "What is the Stage 1 milestone before specializing in AI?",
-    options: [
-      "Publish a research paper on transformer architectures.",
-      "Ship and operate a small production-style application with auth, logging, tests, and deployment.",
-      "Build a custom CUDA kernel from scratch.",
-      "Fine-tune a 70B parameter language model."
+      "String concatenation with .trim()",
+      "PreparedStatement with parameterized ? placeholders",
+      "Calling System.gc() before the query",
+      "Using HashMap instead of List"
     ],
     answer: 1,
-    explanation: "Stage 1 emphasizes a durable software engineering foundation: APIs, databases, tests, logging, and deployment."
+    explanation: "PreparedStatement separates SQL structure from user-supplied values, preventing injection."
   },
   {
-    id: "q-ai-product",
+    id: "q-vthreads",
+    level: "professional",
+    topic: "Concurrency",
+    question: "What is the main advantage of Java 21 virtual threads?",
+    options: [
+      "They run JavaScript inside the JVM",
+      "They are lightweight threads that scale high-concurrency blocking I/O cheaply",
+      "They eliminate the need for garbage collection",
+      "They replace all interfaces"
+    ],
+    answer: 1,
+    explanation: "Virtual threads let you write simple blocking I/O code while scaling to hundreds of thousands of concurrent tasks."
+  },
+  {
+    id: "q-timeout",
+    level: "expert",
+    topic: "Distributed Systems",
+    question: "Why should every outgoing HTTP/RPC call in a distributed Java service configure a timeout?",
+    options: [
+      "To make JSON parsing faster",
+      "To prevent slow downstreams from exhausting threads and cascading failures",
+      "Because Java refuses to compile without one",
+      "To bypass TLS certificates"
+    ],
+    answer: 1,
+    explanation: "Without timeouts, stalled remote calls pin threads indefinitely and can bring down the entire service."
+  },
+  {
+    id: "q-pecs",
+    level: "intermediate",
+    topic: "Generics",
+    question: "Which wildcard signature lets you safely READ Number values from a List<Integer> or List<Double>?",
+    options: ["List<Number>", "List<? extends Number>", "List<? super Number>", "List<?>"],
+    answer: 1,
+    explanation: "Producer Extends: List<? extends Number> lets you read items as Number while accepting any subtype list."
+  },
+  {
+    id: "q-stack-heap",
+    level: "intermediate",
+    topic: "JVM Internals",
+    question: "Where are Java objects allocated at runtime?",
+    options: ["On the thread stack", "On the heap", "In the CPU L1 cache only", "In .java source files"],
+    answer: 1,
+    explanation: "Objects live on the shared heap managed by the Garbage Collector; local references live on the stack."
+  },
+  {
+    id: "q-arraydeque",
+    level: "intermediate",
+    topic: "Data Structures",
+    question: "Which class is preferred over the legacy java.util.Stack for LIFO stacks?",
+    options: ["Vector", "ArrayDeque", "Hashtable", "TreeSet"],
+    answer: 1,
+    explanation: "ArrayDeque is faster and avoids the legacy synchronization overhead of Stack/Vector."
+  },
+  {
+    id: "q-jdk-jvm",
     level: "beginner",
-    question: "What distinguishes an AI Product Engineer's core emphasis?",
-    options: [
-      "Full-stack development, UX/product judgment, AI integration, and analytics.",
-      "Hardware circuit design and FPGA programming.",
-      "Solely managing Kubernetes GPU clusters.",
-      "Labeling datasets manually."
-    ],
-    answer: 0,
-    explanation: "AI Product Engineers own end-to-end user experiences, experiments, and product metrics."
+    topic: "Fundamentals",
+    question: "Which tool compiles Java source code (.java) into bytecode (.class)?",
+    options: ["java", "javac", "jvm", "jdb"],
+    answer: 1,
+    explanation: "javac is the Java compiler. The java launcher runs the compiled .class bytecode on the JVM."
   },
-
-  // INTERMEDIATE
   {
-    id: "q-llm-durable",
-    level: "intermediate",
-    question: "Which skills are more durable for LLM / GenAI Engineers than prompt tricks alone?",
+    id: "q-int-div",
+    level: "beginner",
+    topic: "Fundamentals",
+    question: "What does System.out.println(5 / 2); print in Java?",
+    options: ["2.5", "2", "3", "Compilation error"],
+    answer: 1,
+    explanation: "Dividing two int values performs integer division and truncates the decimal part, yielding 2."
+  },
+  {
+    id: "q-stringbuilder",
+    level: "beginner",
+    topic: "Fundamentals",
+    question: "Why should you use StringBuilder instead of String concatenation (+) inside a large loop?",
     options: [
-      "Memorizing specific vendor UI menus",
-      "Strong software engineering and evaluation skills",
-      "Avoiding automated regression tests",
-      "Manual deployment without version control"
+      "String cannot contain numbers",
+      "StringBuilder is immutable and thread-safe",
+      "String is immutable, so + creates a new object on every iteration",
+      "StringBuilder compiles directly to C"
+    ],
+    answer: 2,
+    explanation: "String immutability causes repeated allocations in loops; StringBuilder mutates a single buffer."
+  },
+  {
+    id: "q-string-eq",
+    topic: "Fundamentals",
+    question: "How should you compare two String objects for equal text content in Java?",
+    options: ["a == b", "a.equals(b)", "a === b", "Objects.same(a, b)"],
+    answer: 1,
+    explanation: "== compares object references, not characters. Use .equals() (or Objects.equals(a, b) for null-safety)."
+  },
+  {
+    id: "q-optional",
+    topic: "Core Java APIs",
+    question: "Which Optional method transforms a value only if it is present?",
+    options: ["get()", "orElse()", "map()", "empty()"],
+    answer: 2,
+    explanation: "map() applies the mapping function only when the Optional holds a value; otherwise it returns Optional.empty()."
+  },
+  {
+    id: "q-record",
+    topic: "Core Java APIs",
+    question: "What does a Java record automatically generate for you?",
+    options: [
+      "Mutable setters for every field",
+      "Private final fields, constructor, accessors, equals, hashCode, toString",
+      "Database ORM mappings",
+      "A Singleton getInstance() method"
     ],
     answer: 1,
-    explanation: "Strong software engineering and evaluation skills endure across model generations."
+    explanation: "Records are concise immutable data carriers with generated canonical constructor, accessors, equals, hashCode, and toString."
   },
   {
-    id: "q-data-eng-ai",
-    level: "intermediate",
-    question: "What is a key portfolio artifact for a Data Engineer (AI / ML)?",
-    options: [
-      "A versioned dataset pipeline with data contracts, quality checks, lineage, and training-ready outputs.",
-      "A static marketing landing page.",
-      "A standalone mobile game UI.",
-      "A single ad-hoc CSV file on a laptop."
-    ],
+    id: "q-builder",
+    topic: "Design Patterns",
+    question: "Which pattern is best for constructing an immutable object with many optional parameters?",
+    options: ["Singleton", "Observer", "Builder", "Adapter"],
+    answer: 2,
+    explanation: "Builder avoids telescoping constructors and produces an immutable object via fluent setters and build()."
+  },
+  {
+    id: "q-strategy",
+    topic: "Design Patterns",
+    question: "Which pattern lets you swap pricing or sorting algorithms at runtime via composition?",
+    options: ["Strategy", "Singleton", "Decorator", "Factory Method"],
     answer: 0,
-    explanation: "Reliable, governed, versioned data pipelines underpin both model training and retrieval systems."
+    explanation: "Strategy extracts interchangeable algorithms behind a common interface."
   },
   {
-    id: "q-stage2-milestone",
-    level: "intermediate",
-    question: "What is the Stage 2 (AI Foundations) milestone?",
-    options: [
-      "Design a multi-region GPU datacenter.",
-      "Train a baseline model and build an AI feature with a repeatable evaluation suite.",
-      "Replace all unit tests with manual spot checks.",
-      "Memorize every hyperparameter name."
-    ],
+    id: "q-adapter",
+    topic: "Design Patterns",
+    question: "You have a legacy class with printText(String), but your app expects Printer.print(String). Which pattern fits?",
+    options: ["Observer", "Adapter", "Builder", "Singleton"],
     answer: 1,
-    explanation: "Stage 2 builds fluency with ML basics, baselines, model APIs, and repeatable evaluation."
-  },
-
-  // ADVANCED
-  {
-    id: "q-ml-vs-ds",
-    level: "advanced",
-    question: "How do ML Engineers typically differ from Data Scientists?",
-    options: [
-      "ML Engineers typically own more production software, pipelines, serving, and operational quality.",
-      "ML Engineers never use Python or SQL.",
-      "Data Scientists always manage Kubernetes clusters.",
-      "ML Engineers never evaluate models on real-world data."
-    ],
-    answer: 0,
-    explanation: "Organizational boundaries vary, but ML Engineers generally own more production engineering and serving."
-  },
-  {
-    id: "q-mlops-focus",
-    level: "advanced",
-    question: "Which problem is central to MLOps Engineering?",
-    options: [
-      "Making the ML lifecycle reproducible, deployable, observable, scalable, and governable.",
-      "Designing consumer logos and brand guidelines.",
-      "Writing mobile UI animations.",
-      "Avoiding automated CI/CD pipelines."
-    ],
-    answer: 0,
-    explanation: "MLOps focuses on automation, registries, drift monitoring, approvals, rollback, and reproducibility."
-  },
-  {
-    id: "q-cv-nlp",
-    level: "advanced",
-    question: "Which tasks belong to Computer Vision rather than NLP / Speech?",
-    options: [
-      "Object detection, segmentation, OCR, and visual tracking.",
-      "Automatic speech recognition (ASR) and text-to-speech (TTS).",
-      "Conversational intent classification.",
-      "Document summarization."
-    ],
-    answer: 0,
-    explanation: "Computer Vision interprets images and video; NLP / Speech focuses on language and audio."
-  },
-
-  // PROFESSIONAL
-  {
-    id: "q-mlops-vs-platform",
-    level: "professional",
-    question: "What is the typical distinction between MLOps and AI Platform Engineering?",
-    options: [
-      "MLOps emphasizes the ML lifecycle; AI Platform emphasizes shared infrastructure, developer experience, and inference services.",
-      "MLOps only writes frontend code; AI Platform only labels datasets.",
-      "They are completely unrelated disciplines.",
-      "AI Platform Engineers never work with cloud or containers."
-    ],
-    answer: 0,
-    explanation: "They overlap, with MLOps focusing on model lifecycle/workflows and AI Platform focusing on shared infra and DX."
-  },
-  {
-    id: "q-ai-eval",
-    level: "professional",
-    question: "What is a core deliverable of an AI Evaluation / Quality Engineer?",
-    options: [
-      "Evaluation harnesses, golden datasets, grader validation, regression reports, and release gates.",
-      "Custom PCB schematics.",
-      "Database index sharding only.",
-      "Sales pitch decks."
-    ],
-    answer: 0,
-    explanation: "Evaluation engineers systematically establish whether AI systems are accurate, grounded, robust, and safe."
-  },
-  {
-    id: "q-ai-security",
-    level: "professional",
-    question: "Which reference framework is highlighted for common LLM application security risks?",
-    options: [
-      "OWASP Top 10 for Large Language Model Applications",
-      "HTML5 Canvas Specification",
-      "CSS Flexbox Module",
-      "POSIX Shell Utilities"
-    ],
-    answer: 0,
-    explanation: "OWASP Top 10 for LLM Applications documents risks like prompt injection and insecure tool integrations."
-  },
-
-  // EXPERT
-  {
-    id: "q-research-vs-sci",
-    level: "expert",
-    question: "How do Research Engineers often differ from Applied Scientists?",
-    options: [
-      "Research Engineers often focus more on implementation and systems than publication, while Applied Scientists own more of the scientific agenda.",
-      "Research Engineers never write code.",
-      "Applied Scientists never run experiments.",
-      "They never work with PyTorch or Python."
-    ],
-    answer: 0,
-    explanation: "Both experiment with models, with Research Engineers leaning more toward implementation/systems."
-  },
-  {
-    id: "q-ai-infra",
-    level: "expert",
-    question: "What is the primary technical emphasis of an AI Infrastructure / Inference Engineer?",
-    options: [
-      "Systems programming, GPU architecture, compilers, and distributed serving.",
-      "UX wireframing and A/B testing copy.",
-      "Data labeling workflows.",
-      "Product marketing."
-    ],
-    answer: 0,
-    explanation: "Inference engineers optimize throughput, latency, GPU kernels, and compute cost."
-  },
-  {
-    id: "q-robotics",
-    level: "expert",
-    question: "Which three pillars does a Robotics / Autonomous Systems AI Engineer integrate?",
-    options: [
-      "Perception, planning, and learning/control in physical systems.",
-      "SEO, copywriting, and billing.",
-      "HTML, CSS, and SQL migrations.",
-      "Email routing, DNS, and TLS certificates."
-    ],
-    answer: 0,
-    explanation: "Autonomy stacks combine perception, planning, and real-time control with ML."
+    explanation: "Adapter wraps the incompatible legacy class and translates calls to match the target interface."
   }
 ];

@@ -1,9 +1,11 @@
-const STORAGE_KEY = "java-dojo-progress-v1";
-const DRAFT_KEY = "java-dojo-drafts-v1";
-const LEVEL_KEY = "java-dojo-level-v1";
+const STORAGE_KEY = "ai-dojo-progress-v1";
+const DRAFT_KEY = "ai-dojo-drafts-v1";
+const LEVEL_KEY = "ai-dojo-level-v1";
 const LANG_KEY = "dojo-language-v1";
+const SPACE_KEY = "ai-dojo-space-v1";
 
 const state = {
+  activeSpace: localStorage.getItem(SPACE_KEY) || "career",
   activeLanguage: localStorage.getItem(LANG_KEY) || "java",
   lessons: [],
   activeLevel: localStorage.getItem(LEVEL_KEY) || "beginner",
@@ -119,14 +121,18 @@ async function createEditor(initialValue, onChange) {
 }
 
 function getActiveLevelMeta() {
-  const levels = window.JAVA_DOJO_LEVELS || [];
+  const levels = state.activeSpace === "career"
+    ? (window.AI_CAREER_LEVELS || [])
+    : (window.JAVA_DOJO_LEVELS || []);
   return levels.find((l) => l.id === state.activeLevel) || levels[0] || {
     id: "beginner", label: "Beginner", range: "Levels 1–4", focus: "", modules: []
   };
 }
 
 function getLevelItems(items) {
-  const fn = window.getJavaDojoLevel || (() => "beginner");
+  const fn = state.activeSpace === "career"
+    ? (window.getAICareerLevel || (() => "beginner"))
+    : (window.getJavaDojoLevel || (() => "beginner"));
   return (items || []).filter((item) => fn(item) === state.activeLevel);
 }
 
@@ -337,10 +343,13 @@ function bindEvents() {
 
 function getActiveLangMeta() {
   const langs = window.DOJO_LANGUAGES || {};
-  return langs[state.activeLanguage] || langs.java || { id: "java", name: "Java", badge: "☕", tagline: "Learn • Practice • Master", description: "" };
+  return langs[state.activeLanguage] || langs.java || { id: "java", name: "AI Developer", badge: "🧭", tagline: "Plan • Build • Advance", description: "" };
 }
 
 function getLangManual() {
+  if (state.activeSpace === "career") {
+    return Array.isArray(window.AI_CAREER_MANUAL) ? window.AI_CAREER_MANUAL : [];
+  }
   if (state.activeLanguage === "java") {
     return Array.isArray(window.JAVA_DOJO_MANUAL) ? window.JAVA_DOJO_MANUAL : [];
   }
@@ -348,6 +357,9 @@ function getLangManual() {
 }
 
 function getLangLessons() {
+  if (state.activeSpace === "career") {
+    return Array.isArray(window.AI_CAREER_LESSONS) ? window.AI_CAREER_LESSONS : [];
+  }
   if (state.activeLanguage === "java") {
     return Array.isArray(window.JAVA_DOJO_LESSONS) ? window.JAVA_DOJO_LESSONS : [];
   }
@@ -355,10 +367,36 @@ function getLangLessons() {
 }
 
 function getLangQuiz() {
+  if (state.activeSpace === "career") {
+    return Array.isArray(window.AI_CAREER_QUIZ) ? window.AI_CAREER_QUIZ : [];
+  }
   if (state.activeLanguage === "java") {
     return Array.isArray(window.JAVA_DOJO_QUIZ) ? window.JAVA_DOJO_QUIZ : [];
   }
   return getActiveLangMeta().quiz || [];
+}
+
+function applySpaceChange(spaceId, updateEditor = true) {
+  state.activeSpace = spaceId === "learning" ? "learning" : "career";
+  try { localStorage.setItem(SPACE_KEY, state.activeSpace); } catch {}
+
+  document.querySelectorAll(".space-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.space === state.activeSpace);
+  });
+
+  const badgeEl = document.getElementById("brand-badge");
+  const titleEl = document.getElementById("brand-title");
+  const subEl = document.getElementById("brand-subtitle");
+
+  if (state.activeSpace === "career") {
+    if (badgeEl) badgeEl.textContent = "🧭";
+    if (titleEl) titleEl.textContent = "AI Developer Dojo";
+    if (subEl) subEl.textContent = "Career Paths • Plan • Build • Advance";
+    state.lessons = getLangLessons();
+    applyLevelChange(state.activeLevel, updateEditor);
+  } else {
+    applyLanguageChange(state.activeLanguage, updateEditor);
+  }
 }
 
 function applyLanguageChange(langId, updateEditor = true) {
@@ -372,9 +410,11 @@ function applyLanguageChange(langId, updateEditor = true) {
   const descEl = document.getElementById("language-description");
   const selectEl = document.getElementById("language-select");
 
-  if (badgeEl) badgeEl.textContent = meta.badge;
-  if (titleEl) titleEl.textContent = `${meta.name} Dojo`;
-  if (subEl) subEl.textContent = meta.tagline;
+  if (state.activeSpace === "learning") {
+    if (badgeEl) badgeEl.textContent = meta.badge;
+    if (titleEl) titleEl.textContent = `${meta.name} Dojo`;
+    if (subEl) subEl.textContent = meta.tagline;
+  }
   if (descEl) descEl.textContent = meta.description || "";
   if (selectEl) selectEl.value = meta.id;
 
@@ -593,9 +633,14 @@ function initManual() {
 
 function initCheatSheet() {
   const container = document.getElementById("cheatsheet-container");
-  const byLang = window.DOJO_CHEATSHEETS || {};
-  const groups = byLang[state.activeLanguage]
-    || (Array.isArray(window.JAVA_DOJO_CHEATSHEET) ? window.JAVA_DOJO_CHEATSHEET : []);
+  let groups;
+  if (state.activeSpace === "career") {
+    groups = Array.isArray(window.AI_CAREER_CHEATSHEET) ? window.AI_CAREER_CHEATSHEET : [];
+  } else {
+    const byLang = window.DOJO_CHEATSHEETS || {};
+    groups = byLang[state.activeLanguage]
+      || (Array.isArray(window.JAVA_DOJO_CHEATSHEET) ? window.JAVA_DOJO_CHEATSHEET : []);
+  }
   if (!container) return;
 
   container.innerHTML = groups
@@ -673,4 +718,10 @@ function initQuiz() {
   updateScore();
 }
 
+document.querySelectorAll(".space-btn").forEach((btn) => {
+  btn.classList.toggle("active", btn.dataset.space === state.activeSpace);
+  btn.addEventListener("click", () => applySpaceChange(btn.dataset.space, true));
+});
+
 init();
+applySpaceChange(state.activeSpace, false);

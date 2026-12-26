@@ -913,3 +913,37 @@ kbd {
 .settings-select:focus {
   border-color: var(--accent);
 }
+
+/* Space Switcher (Career Paths / Learning) */
+.space-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.space-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.space-btn:hover {
+  color: var(--text);
+}
+
+.space-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
