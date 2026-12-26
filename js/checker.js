@@ -74,8 +74,12 @@ function stripComments(source, lang = "java") {
       inString = true;
       out += ch;
     } else if (ch === "'") {
-      inChar = true;
-      out += ch;
+      if (lang === "rust" && source[i + 1] !== "\\" && source[i + 2] !== "'") {
+        out += ch;
+      } else {
+        inChar = true;
+        out += ch;
+      }
     } else {
       out += ch;
     }
@@ -84,7 +88,7 @@ function stripComments(source, lang = "java") {
   return out;
 }
 
-function checkBalancedDelimiters(code) {
+function checkBalancedDelimiters(code, lang = "java") {
   const diagnostics = [];
   const stack = [];
   const pairs = { "{": "}", "(": ")", "[": "]" };
@@ -129,7 +133,11 @@ function checkBalancedDelimiters(code) {
     if (ch === '"') {
       inString = true;
     } else if (ch === "'") {
-      inChar = true;
+      if (lang === "rust" && code[i + 1] !== "\\" && code[i + 2] !== "'") {
+        // Rust lifetime annotation (e.g. 'a, '_, 'static), not a char literal
+      } else {
+        inChar = true;
+      }
     } else if (pairs[ch]) {
       stack.push({ ch, line, col });
     } else if (closing[ch]) {
@@ -173,7 +181,7 @@ function checkBalancedDelimiters(code) {
 
 function checkJavaCode(source, lesson, lang = "java") {
   const cleaned = stripComments(source, lang);
-  const syntaxDiagnostics = checkBalancedDelimiters(cleaned);
+  const syntaxDiagnostics = checkBalancedDelimiters(cleaned, lang);
 
   if (lang === "java" && !/class\s+\w+|interface\s+\w+|record\s+\w+|enum\s+\w+/.test(cleaned)) {
     syntaxDiagnostics.push({
