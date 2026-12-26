@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Swift / Xcode build artifacts
+macos/.build/
+macos/.swiftpm/
+macos/AI Developer Dojo.app/
+
+# Editor / IDE
+.vscode/
+.idea/
